@@ -1,0 +1,170 @@
+{
+ "dur": 27.888,
+ "sent": [
+  0.0,
+  4.994,
+  7.713,
+  11.109,
+  14.205,
+  16.272,
+  20.918,
+  24.468
+ ],
+ "chunks": [
+  {
+   "text": "In 1962,",
+   "t0": 0.0,
+   "s": 0
+  },
+  {
+   "text": "one tiny line",
+   "t0": 1.294,
+   "s": 0
+  },
+  {
+   "text": "missing from",
+   "t0": 2.081,
+   "s": 0
+  },
+  {
+   "text": "a math formula",
+   "t0": 2.813,
+   "s": 0
+  },
+  {
+   "text": "doomed a NASA rocket.",
+   "t0": 3.657,
+   "s": 0
+  },
+  {
+   "text": "Mariner 1 was",
+   "t0": 4.994,
+   "s": 1
+  },
+  {
+   "text": "America's first",
+   "t0": 5.758,
+   "s": 1
+  },
+  {
+   "text": "mission to Venus.",
+   "t0": 6.631,
+   "s": 1
+  },
+  {
+   "text": "But minutes",
+   "t0": 7.713,
+   "s": 2
+  },
+  {
+   "text": "after liftoff,",
+   "t0": 8.312,
+   "s": 2
+  },
+  {
+   "text": "the rocket started",
+   "t0": 9.061,
+   "s": 2
+  },
+  {
+   "text": "veering off course.",
+   "t0": 10.01,
+   "s": 2
+  },
+  {
+   "text": "A safety officer",
+   "t0": 11.109,
+   "s": 3
+  },
+  {
+   "text": "had seconds to decide,",
+   "t0": 11.987,
+   "s": 3
+  },
+  {
+   "text": "so he blew it up.",
+   "t0": 13.175,
+   "s": 3
+  },
+  {
+   "text": "Investigators later",
+   "t0": 14.205,
+   "s": 4
+  },
+  {
+   "text": "found the cause.",
+   "t0": 15.268,
+   "s": 4
+  },
+  {
+   "text": "When the guidance",
+   "t0": 16.272,
+   "s": 5
+  },
+  {
+   "text": "equations were",
+   "t0": 17.171,
+   "s": 5
+  },
+  {
+   "text": "copied by hand,",
+   "t0": 17.92,
+   "s": 5
+  },
+  {
+   "text": "a small bar",
+   "t0": 18.72,
+   "s": 5
+  },
+  {
+   "text": "over one letter",
+   "t0": 19.319,
+   "s": 5
+  },
+  {
+   "text": "was left out.",
+   "t0": 20.118,
+   "s": 5
+  },
+  {
+   "text": "Without it,",
+   "t0": 20.918,
+   "s": 6
+  },
+  {
+   "text": "the computer",
+   "t0": 21.47,
+   "s": 6
+  },
+  {
+   "text": "overreacted and",
+   "t0": 22.068,
+   "s": 6
+  },
+  {
+   "text": "steered the rocket",
+   "t0": 22.804,
+   "s": 6
+  },
+  {
+   "text": "the wrong way.",
+   "t0": 23.678,
+   "s": 6
+  },
+  {
+   "text": "It's remembered as",
+   "t0": 24.468,
+   "s": 7
+  },
+  {
+   "text": "the most expensive",
+   "t0": 25.341,
+   "s": 7
+  },
+  {
+   "text": "hyphen in history.",
+   "t0": 26.215,
+   "s": 7
+  }
+ ]
+}

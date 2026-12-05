@@ -1,0 +1,9 @@
+/Assets/Avatars/Professions/Business_Male_01/
+/Assets/Avatars/Professions/Business_Male_04/
+/Assets/Avatars/Professions/Business_Male_06/
+/Assets/Animations/all_animations_max_motextr_static/m_gestic_listen_sad_01.max.fbx
+/Assets/Animations/all_animations_max_motextr_static/m_gestic_shrug_01.max.fbx
+/Assets/Animations/all_animations_max_motextr_static/m_gestic_talk_neutral_01.max.fbx
+/Assets/Animations/all_animations_max_motextr_static/m_gestic_thoughtful_01.max.fbx
+/Assets/Animations/all_animations_max_motextr_static/m_idle_scratch_head_01.max.fbx
+/Assets/Animations/all_animations_max_motextr_static/m_work_table.max.fbx

@@ -1,0 +1,185 @@
+{
+ "fps": 30,
+ "chunks": [
+  {
+   "text": "In 1962,",
+   "t0": 0.0
+  },
+  {
+   "text": "one tiny line",
+   "t0": 1.294
+  },
+  {
+   "text": "missing from",
+   "t0": 2.081
+  },
+  {
+   "text": "a math formula",
+   "t0": 2.813
+  },
+  {
+   "text": "doomed a NASA rocket.",
+   "t0": 3.657
+  },
+  {
+   "text": "Mariner 1 was",
+   "t0": 4.994
+  },
+  {
+   "text": "America's first",
+   "t0": 5.758
+  },
+  {
+   "text": "mission to Venus.",
+   "t0": 6.631
+  },
+  {
+   "text": "But minutes",
+   "t0": 7.713
+  },
+  {
+   "text": "after liftoff,",
+   "t0": 8.312
+  },
+  {
+   "text": "the rocket started",
+   "t0": 9.061
+  },
+  {
+   "text": "veering off course.",
+   "t0": 10.01
+  },
+  {
+   "text": "A safety officer",
+   "t0": 11.109
+  },
+  {
+   "text": "had seconds to decide,",
+   "t0": 11.987
+  },
+  {
+   "text": "so he blew it up.",
+   "t0": 13.175
+  },
+  {
+   "text": "Investigators later",
+   "t0": 14.205
+  },
+  {
+   "text": "found the cause.",
+   "t0": 15.268
+  },
+  {
+   "text": "When the guidance",
+   "t0": 16.272
+  },
+  {
+   "text": "equations were",
+   "t0": 17.171
+  },
+  {
+   "text": "copied by hand,",
+   "t0": 17.92
+  },
+  {
+   "text": "a small bar",
+   "t0": 18.72
+  },
+  {
+   "text": "over one letter",
+   "t0": 19.319
+  },
+  {
+   "text": "was left out.",
+   "t0": 20.118
+  },
+  {
+   "text": "Without it,",
+   "t0": 20.918
+  },
+  {
+   "text": "the computer",
+   "t0": 21.47
+  },
+  {
+   "text": "overreacted and",
+   "t0": 22.068
+  },
+  {
+   "text": "steered the rocket",
+   "t0": 22.804
+  },
+  {
+   "text": "the wrong way.",
+   "t0": 23.678
+  },
+  {
+   "text": "It's remembered as",
+   "t0": 24.468
+  },
+  {
+   "text": "the most expensive",
+   "t0": 25.341
+  },
+  {
+   "text": "hyphen in history.",
+   "t0": 26.215
+  }
+ ],
+ "sfx": [
+  {
+   "type": "pop",
+   "at": 2.15
+  },
+  {
+   "type": "rumble",
+   "at": 5.76,
+   "gain_db": -2
+  },
+  {
+   "type": "rumble",
+   "at": 7.91,
+   "gain_db": -6
+  },
+  {
+   "type": "rumble",
+   "at": 9.06,
+   "gain_db": -8
+  },
+  {
+   "type": "click",
+   "at": 12.98,
+   "gain_db": 4
+  },
+  {
+   "type": "boom",
+   "at": 13.38,
+   "gain_db": 3
+  },
+  {
+   "type": "pop",
+   "at": 18.79
+  },
+  {
+   "type": "pop",
+   "at": 19.42,
+   "gain_db": -3
+  },
+  {
+   "type": "rumble",
+   "at": 22.8,
+   "gain_db": -6
+  },
+  {
+   "type": "pop",
+   "at": 25.41
+  }
+ ],
+ "music": {
+  "bpm": 84,
+  "under_voice_db": 7
+ },
+ "sfx_gain_db": -8,
+ "caption_px": 76,
+ "voice": "vo.wav"
+}

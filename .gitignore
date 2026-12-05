@@ -1,0 +1,6 @@
+rbx/
+work/
+out/
+segs/
+__pycache__/
+*.log
