@@ -1,8 +1,6 @@
 {
  "video": "mariner1",
- "parts": 2,
+ "parts": 20,
  "res": 1080,
- "samples": 8,
- "f0": 400,
- "f1": 429
+ "samples": 8
 }

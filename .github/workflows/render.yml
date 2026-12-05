@@ -102,11 +102,14 @@ jobs:
           "$FF" -y -loglevel error -framerate 30 -start_number ${{ matrix.part.f0 }} -i work/frames/f_%04d.png \
             -frames:v $(( ${{ matrix.part.f1 }} - ${{ matrix.part.f0 }} + 1 )) \
             -c:v libx264 -crf 10 -preset veryfast -pix_fmt yuv420p -r 30 segs/seg_${{ matrix.part.i }}.mp4
+          (echo "CPUS $(nproc)"; grep '^FRAME' render.log) > segs/time_${{ matrix.part.i }}.txt
           ls -la segs
       - uses: actions/upload-artifact@v4
         with:
           name: seg-${{ matrix.part.i }}
-          path: segs/seg_${{ matrix.part.i }}.mp4
+          path: |
+            segs/seg_${{ matrix.part.i }}.mp4
+            segs/time_${{ matrix.part.i }}.txt
           retention-days: 3
       - name: Report a failure
         if: failure()
@@ -156,8 +159,11 @@ jobs:
           json.dump(s, open("spec.json", "w"))
           EOF
           python3 engine/zd3post.py spec.json
-      - name: Attach the video to the release
-        run: gh release upload "$TAG" "out/$V.mp4" --clobber
+      - name: Attach the video and a speed report to the release
+        run: |
+          cat segs/time_*.txt | awk '/^CPUS/{c=$2} /^FRAME/{s+=$3; n++; if($3>m)m=$3} END{printf "runner cpus %s\nframes %d\navg %.1f s per frame\nslowest %.1f s\n", c, n, s/n, m}' > out/stats.txt
+          cat out/stats.txt
+          gh release upload "$TAG" "out/$V.mp4" out/stats.txt --clobber
       - name: Report a failure
         if: failure()
         run: |
