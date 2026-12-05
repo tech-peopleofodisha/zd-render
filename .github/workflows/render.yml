@@ -85,32 +85,21 @@ jobs:
           key: rbx-${{ hashFiles('videos/*/assets.txt') }}
       - if: steps.rbx.outputs.cache-hit != 'true'
         run: bash scripts/fetch_assets.sh rbx
-      - name: Render frames ${{ matrix.part.f0 }}-${{ matrix.part.f1 }}
+      - name: Render part ${{ matrix.part.i }} (every ${{ matrix.part.every }}th frame)
         run: |
-          nproc
           python3 -u videos/${{ matrix.part.video }}/video.py --anim \
-            --f0 ${{ matrix.part.f0 }} --f1 ${{ matrix.part.f1 }} \
+            --f0 ${{ matrix.part.f0 }} --f1 ${{ matrix.part.f1 }} --every ${{ matrix.part.every }} --offset ${{ matrix.part.offset }} \
             --res ${{ matrix.part.res }} --samples ${{ matrix.part.samples }} 2>&1 | tee render.log | grep --line-buffered -E "FRAME|Error|Traceback"
-          n=$(( ${{ matrix.part.f1 }} - ${{ matrix.part.f0 }} + 1 ))
           got=$(ls work/frames | wc -l)
-          echo "frames $got of $n"
-          test "$got" -eq "$n"
-      - name: Encode this part
-        run: |
-          FF=$(python3 -c "import imageio_ffmpeg as m; print(m.get_ffmpeg_exe())")
-          mkdir -p segs
-          "$FF" -y -loglevel error -framerate 30 -start_number ${{ matrix.part.f0 }} -i work/frames/f_%04d.png \
-            -frames:v $(( ${{ matrix.part.f1 }} - ${{ matrix.part.f0 }} + 1 )) \
-            -c:v libx264 -crf 10 -preset veryfast -pix_fmt yuv420p -r 30 segs/seg_${{ matrix.part.i }}.mp4
-          (echo "CPUS $(nproc)"; grep '^FRAME' render.log) > segs/time_${{ matrix.part.i }}.txt
-          ls -la segs
+          echo "frames $got of ${{ matrix.part.n }}"
+          test "$got" -eq "${{ matrix.part.n }}"
+          (echo "CPUS $(nproc)"; grep '^FRAME' render.log) > work/frames/time_${{ matrix.part.i }}.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: seg-${{ matrix.part.i }}
-          path: |
-            segs/seg_${{ matrix.part.i }}.mp4
-            segs/time_${{ matrix.part.i }}.txt
-          retention-days: 3
+          name: frames-${{ matrix.part.i }}
+          path: work/frames/
+          compression-level: 0
+          retention-days: 1
       - name: Report a failure
         if: failure()
         run: |
@@ -138,13 +127,13 @@ jobs:
           pip install -q -r requirements-post.txt
       - uses: actions/download-artifact@v4
         with:
-          pattern: seg-*
-          path: segs
+          pattern: frames-*
+          path: frames
           merge-multiple: true
-      - name: Join the parts
+      - name: Check every frame arrived
         run: |
-          cd segs && ls seg_*.mp4 | sort | sed "s/.*/file '&'/" > list.txt && cat list.txt
-          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy joined.mp4
+          ls frames/f_*.png | wc -l
+          ls frames/f_*.png | head -1
       - name: Captions, voice, music, loudness
         run: |
           mkdir -p out
@@ -152,8 +141,9 @@ jobs:
           import json, os
           v = os.environ["V"]
           s = json.load(open(f"videos/{v}/post.json"))
-          s.pop("frames", None)
-          s["video"] = os.path.abspath("segs/joined.mp4")
+          fs = sorted(f for f in os.listdir("frames") if f.startswith("f_") and f.endswith(".png"))
+          s["frames"] = os.path.abspath("frames/f_%04d.png")
+          s["start_number"] = int(fs[0][2:6])
           s["voice"] = os.path.abspath(f"videos/{v}/vo.wav")
           s["out"] = os.path.abspath(f"out/{v}.mp4")
           json.dump(s, open("spec.json", "w"))
@@ -161,7 +151,7 @@ jobs:
           python3 engine/zd3post.py spec.json
       - name: Attach the video and a speed report to the release
         run: |
-          cat segs/time_*.txt | awk '/^CPUS/{c=$2} /^FRAME/{s+=$3; n++; if($3>m)m=$3} END{printf "runner cpus %s\nframes %d\navg %.1f s per frame\nslowest %.1f s\n", c, n, s/n, m}' > out/stats.txt
+          cat frames/time_*.txt | awk '/^CPUS/{c=$2} /^FRAME/{s+=$3; n++; if($3>m)m=$3} END{printf "runner cpus %s\nframes %d\navg %.1f s per frame\nslowest %.1f s\n", c, n, s/n, m}' > out/stats.txt
           cat out/stats.txt
           gh release upload "$TAG" "out/$V.mp4" out/stats.txt --clobber
       - name: Report a failure

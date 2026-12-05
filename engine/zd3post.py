@@ -25,7 +25,7 @@ if spec.get("video"):                      # a joined render (e.g. from the CI r
 else:
     fdir = os.path.dirname(spec["frames"])
     nf = len([f for f in os.listdir(fdir) if f.endswith(".png")])
-    src = ["-framerate", str(fps), "-i", spec["frames"]]
+    src = ["-framerate", str(fps), "-start_number", str(spec.get("start_number", 1)), "-i", spec["frames"]]
 dur = nf / fps
 SR = 48000; N = int(dur * SR) + 1
 

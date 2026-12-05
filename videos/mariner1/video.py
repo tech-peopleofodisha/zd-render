@@ -15,6 +15,7 @@ ap.add_argument("--still", nargs="*", type=float); ap.add_argument("--chunks", a
 ap.add_argument("--pct", type=int, default=100); ap.add_argument("--samples", type=int, default=8)
 ap.add_argument("--res", type=int, default=720); ap.add_argument("--f0", type=int, default=1); ap.add_argument("--f1", type=int, default=0)
 ap.add_argument("--only", nargs="*", type=int)
+ap.add_argument("--every", type=int, default=1); ap.add_argument("--offset", type=int, default=0)
 a = ap.parse_args()
 
 OUT = os.environ.get("ZD_OUT", HERE)
@@ -439,7 +440,7 @@ if a.still:
         t0 = time.time(); bpy.ops.render.render(write_still=True); print("STILL", f, round(time.time() - t0, 1), flush=True)
 if a.anim:
     os.makedirs(f"{OUT}/frames", exist_ok=True)
-    for f in range(a.f0, (a.f1 or NF) + 1):
+    for f in range(a.f0 + a.offset, (a.f1 or NF) + 1, a.every):
         fp = f"{OUT}/frames/f_{f:04d}.png"
         if os.path.exists(fp):
             continue

@@ -7,8 +7,8 @@ NF = int(round(T["dur"] * 30))
 f0 = int(cfg.get("f0") or 1); f1 = int(cfg.get("f1") or NF)
 n = f1 - f0 + 1
 parts = max(1, min(int(cfg.get("parts", 20)), n))
-edges = [f0 + round(i * n / parts) for i in range(parts + 1)]
-m = [dict(i=f"{i:02d}", video=v, f0=edges[i], f1=edges[i + 1] - 1,
+# interleave: part i renders f0+i, f0+i+parts, ...  so slow stretches (close-ups, sky) are shared by every runner
+m = [dict(i=f"{i:02d}", video=v, f0=f0, f1=f1, every=parts, offset=i, n=len(range(f0 + i, f1 + 1, parts)),
           res=int(cfg.get("res", 1080)), samples=int(cfg.get("samples", 8))) for i in range(parts)]
 print("matrix=" + json.dumps(m))
 print("video=" + v)
