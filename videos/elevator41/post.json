@@ -1,0 +1,257 @@
+{
+ "fps": 30,
+ "chunks": [
+  {
+   "text": "In 1999,",
+   "t0": 0.0
+  },
+  {
+   "text": "this man stepped out",
+   "t0": 1.24
+  },
+  {
+   "text": "for a cigarette.",
+   "t0": 2.281
+  },
+  {
+   "text": "He got out",
+   "t0": 3.284
+  },
+  {
+   "text": "41 hours later.",
+   "t0": 3.857
+  },
+  {
+   "text": "Friday night,",
+   "t0": 5.214
+  },
+  {
+   "text": "around 11,",
+   "t0": 5.952
+  },
+  {
+   "text": "in a New York",
+   "t0": 6.743
+  },
+  {
+   "text": "office tower.",
+   "t0": 7.481
+  },
+  {
+   "text": "On the ride",
+   "t0": 8.379
+  },
+  {
+   "text": "back up,",
+   "t0": 8.906
+  },
+  {
+   "text": "the lights blinked.",
+   "t0": 9.301
+  },
+  {
+   "text": "Then the elevator",
+   "t0": 10.339
+  },
+  {
+   "text": "stopped.",
+   "t0": 11.222
+  },
+  {
+   "text": "He pressed",
+   "t0": 11.824
+  },
+  {
+   "text": "the intercom.",
+   "t0": 12.45
+  },
+  {
+   "text": "No answer.",
+   "t0": 13.247
+  },
+  {
+   "text": "He pulled the",
+   "t0": 14.033
+  },
+  {
+   "text": "alarm button out,",
+   "t0": 14.803
+  },
+  {
+   "text": "so it rang",
+   "t0": 15.793
+  },
+  {
+   "text": "nonstop.",
+   "t0": 16.398
+  },
+  {
+   "text": "Nobody came.",
+   "t0": 17.053
+  },
+  {
+   "text": "He pried",
+   "t0": 18.056
+  },
+  {
+   "text": "the doors open.",
+   "t0": 18.581
+  },
+  {
+   "text": "Just a wall.",
+   "t0": 19.516
+  },
+  {
+   "text": "The ceiling hatch",
+   "t0": 20.435
+  },
+  {
+   "text": "was locked.",
+   "t0": 21.289
+  },
+  {
+   "text": "A security camera",
+   "t0": 22.019
+  },
+  {
+   "text": "filmed all of it.",
+   "t0": 22.893
+  },
+  {
+   "text": "On the same tape,",
+   "t0": 23.926
+  },
+  {
+   "text": "men did maintenance",
+   "t0": 24.971
+  },
+  {
+   "text": "in other elevators.",
+   "t0": 26.132
+  },
+  {
+   "text": "No one seemed",
+   "t0": 27.453
+  },
+  {
+   "text": "to wonder about his.",
+   "t0": 28.162
+  },
+  {
+   "text": "He smoked",
+   "t0": 29.385
+  },
+  {
+   "text": "every cigarette he had,",
+   "t0": 29.94
+  },
+  {
+   "text": "and lay still",
+   "t0": 31.272
+  },
+  {
+   "text": "for hours.",
+   "t0": 32.049
+  },
+  {
+   "text": "On Sunday afternoon,",
+   "t0": 32.82
+  },
+  {
+   "text": "a voice finally",
+   "t0": 33.992
+  },
+  {
+   "text": "came through:",
+   "t0": 34.885
+  },
+  {
+   "text": "Is there someone in there?",
+   "t0": 35.827
+  },
+  {
+   "text": "He never found out",
+   "t0": 37.129
+  },
+  {
+   "text": "why it stopped.",
+   "t0": 37.959
+  }
+ ],
+ "sfx": [
+  {
+   "type": "pop",
+   "at": 3.96,
+   "gain_db": -4
+  },
+  {
+   "type": "scrape",
+   "at": 3.33,
+   "len": 0.5,
+   "gain_db": -8
+  },
+  {
+   "type": "flicker",
+   "at": 9.45,
+   "len": 0.5,
+   "gain_db": -4
+  },
+  {
+   "type": "thud",
+   "at": 11.22,
+   "gain_db": 2
+  },
+  {
+   "type": "click",
+   "at": 12.17,
+   "gain_db": 4
+  },
+  {
+   "type": "static",
+   "at": 12.55,
+   "len": 0.7,
+   "gain_db": -4
+  },
+  {
+   "type": "click",
+   "at": 15.15,
+   "gain_db": 4
+  },
+  {
+   "type": "ring",
+   "at": 15.25,
+   "len": 2.4,
+   "gain_db": -2
+  },
+  {
+   "type": "scrape",
+   "at": 18.48,
+   "len": 0.8,
+   "gain_db": -2
+  },
+  {
+   "type": "rattle",
+   "at": 21.04,
+   "gain_db": 0
+  },
+  {
+   "type": "static",
+   "at": 34.78,
+   "len": 0.6,
+   "gain_db": -6
+  },
+  {
+   "type": "scrape",
+   "at": 37.18,
+   "len": 0.5,
+   "gain_db": -8
+  }
+ ],
+ "music": {
+  "bpm": 76,
+  "under_voice_db": 2
+ },
+ "sfx_gain_db": -8,
+ "caption_px": 76,
+ "voice": "vo.wav"
+}

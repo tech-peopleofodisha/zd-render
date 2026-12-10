@@ -26,6 +26,7 @@ jobs:
     outputs:
       matrix: ${{ steps.p.outputs.matrix }}
       video: ${{ steps.p.outputs.video }}
+      mode: ${{ steps.p.outputs.mode }}
       tag: ${{ steps.p.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
@@ -47,10 +48,15 @@ jobs:
       - id: rbx
         uses: actions/cache@v4
         with:
-          path: rbx
-          key: rbx-${{ hashFiles('videos/*/assets.txt') }}
+          path: |
+            rbx
+            cmu
+            phcache
+          key: assets-v2-${{ hashFiles('videos/*/assets.txt') }}
       - if: steps.rbx.outputs.cache-hit != 'true'
-        run: bash scripts/fetch_assets.sh rbx
+        env:
+          PH_CACHE: ${{ github.workspace }}/phcache
+        run: bash scripts/fetch_assets.sh rbx cmu
 
   render:
     needs: plan
@@ -63,6 +69,8 @@ jobs:
         part: ${{ fromJson(needs.plan.outputs.matrix) }}
     env:
       RBX: ${{ github.workspace }}/rbx
+      CMU: ${{ github.workspace }}/cmu
+      PH_CACHE: ${{ github.workspace }}/phcache
       ZD_OUT: ${{ github.workspace }}/work
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -81,11 +89,23 @@ jobs:
       - id: rbx
         uses: actions/cache/restore@v4
         with:
-          path: rbx
-          key: rbx-${{ hashFiles('videos/*/assets.txt') }}
+          path: |
+            rbx
+            cmu
+            phcache
+          key: assets-v2-${{ hashFiles('videos/*/assets.txt') }}
       - if: steps.rbx.outputs.cache-hit != 'true'
-        run: bash scripts/fetch_assets.sh rbx
+        run: bash scripts/fetch_assets.sh rbx cmu
+      - name: Preview stills, one per caption chunk
+        if: matrix.part.mode == 'chunks'
+        run: |
+          python3 -u videos/${{ matrix.part.video }}/video.py --chunks --res ${{ matrix.part.res }} --samples ${{ matrix.part.samples }} 2>&1 | tee render.log | grep --line-buffered -E "STILL|Error|Traceback|polyhaven|FAILED"
+          python3 scripts/sheet.py work/prev work/chunks.jpg
+          gh release upload "${{ needs.plan.outputs.tag }}" work/chunks.jpg --clobber
+          grep -E "^prefetch|FAILED|polyhaven" render.log > work/assets_log.txt || true
+          gh release upload "${{ needs.plan.outputs.tag }}" work/assets_log.txt --clobber
       - name: Render part ${{ matrix.part.i }} (every ${{ matrix.part.every }}th frame)
+        if: matrix.part.mode != 'chunks'
         run: |
           python3 -u videos/${{ matrix.part.video }}/video.py --anim \
             --f0 ${{ matrix.part.f0 }} --f1 ${{ matrix.part.f1 }} --every ${{ matrix.part.every }} --offset ${{ matrix.part.offset }} \
@@ -95,6 +115,7 @@ jobs:
           test "$got" -eq "${{ matrix.part.n }}"
           (echo "CPUS $(nproc)"; grep '^FRAME' render.log) > work/frames/time_${{ matrix.part.i }}.txt
       - uses: actions/upload-artifact@v4
+        if: matrix.part.mode != 'chunks'
         with:
           name: frames-${{ matrix.part.i }}
           path: work/frames/
@@ -109,6 +130,7 @@ jobs:
 
   finish:
     needs: [plan, render]
+    if: needs.plan.outputs.mode != 'chunks'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}

@@ -1,8 +1,6 @@
 {
- "video": "mariner1",
- "parts": 20,
- "res": 1080,
- "samples": 8,
- "f0": 401,
- "f1": 460
+ "video": "elevator41",
+ "mode": "chunks",
+ "res": 360,
+ "samples": 8
 }

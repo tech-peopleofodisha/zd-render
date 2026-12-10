@@ -69,7 +69,7 @@ if m:
     music *= p90(voice) / (p90(music) + 1e-9) * db(-m.get("under_voice_db", 18))
 
 
-def sfx_clip(kind):
+def sfx_clip(kind, length=1.0):
     if kind == "whoosh":
         L = int(0.45 * SR); nz = rng.normal(0, 1, L); env = np.sin(np.linspace(0, math.pi, L)) ** 2
         o = np.zeros(L); acc = 0.0
@@ -90,12 +90,45 @@ def sfx_clip(kind):
     if kind == "pop":
         L = int(0.14 * SR); tt = np.arange(L) / SR
         return np.sin(2 * np.pi * (900 - 3000 * tt) * tt) * np.exp(-28 * tt) * 0.5
+    if kind == "ring":              # electric alarm bell: a hammer striking a gong about 18 times a second
+        L = int(length * SR); tt = np.arange(L) / SR; ph_ = (tt * 18.0) % 1.0
+        tone = sum(a * np.sin(2 * np.pi * f * tt) for f, a in ((1180, 1.0), (2870, 0.55), (4410, 0.3), (6200, 0.15)))
+        o = tone * (0.35 + np.exp(-ph_ * 9)) * np.minimum(1, tt / 0.02) * np.minimum(1, (length - tt) / 0.25)
+        return o / (np.abs(o).max() + 1e-9) * 0.7
+    if kind == "thud":              # elevator car jolting to a stop: low thump and a metal clank
+        L = int(1.2 * SR); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
+        o = np.sin(2 * np.pi * (58 - 18 * tt) * tt) * np.exp(-6 * tt) * 1.2
+        o += sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-d * tt) for f, a, d in ((340, 0.5, 9), (812, 0.35, 12), (1630, 0.2, 16)))
+        o += lowpass(nz, 0.15) * np.exp(-25 * tt) * 3
+        return o / (np.abs(o).max() + 1e-9)
+    if kind == "static":            # intercom speaker hiss and crackle with nobody on the line
+        L = int(length * SR); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
+        hiss = nz - lowpass(nz, 0.25); crack = (rng.random(L) > 0.9993) * rng.normal(0, 4, L)
+        o = (hiss * 0.5 + crack) * np.minimum(1, tt / 0.03) * np.minimum(1, (length - tt) / 0.08)
+        return o / (np.abs(o).max() + 1e-9) * 0.6
+    if kind == "scrape":            # elevator doors forced apart a few inches: grinding metal
+        L = int(length * SR); tt = np.arange(L) / SR; nz = rng.normal(0, 1, L)
+        o = lowpass(nz, 0.08) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt)) * np.minimum(1, tt / 0.08) * np.minimum(1, (length - tt) / 0.15)
+        o += 0.25 * np.sin(2 * np.pi * (420 + 60 * np.sin(2 * np.pi * 3 * tt)) * tt) * np.minimum(1, tt / 0.1) * np.minimum(1, (length - tt) / 0.15)
+        return o / (np.abs(o).max() + 1e-9) * 0.8
+    if kind == "rattle":            # a locked hatch shoved from below: a few short metal knocks
+        L = int(0.6 * SR); o = np.zeros(L)
+        for k_, at_ in enumerate((0.0, 0.11, 0.19, 0.33, 0.41)):
+            i0 = int(at_ * SR); tt = np.arange(L - i0) / SR
+            o[i0:] += (0.8 if k_ % 2 == 0 else 0.5) * sum(np.sin(2 * np.pi * f * tt) * np.exp(-d * tt) for f, d in ((520, 40), (1340, 55), (2650, 70)))
+        return o / (np.abs(o).max() + 1e-9) * 0.7
+    if kind == "flicker":           # lights blinking: an electric buzz cut in and out
+        L = int(length * SR); tt = np.arange(L) / SR
+        gate = ((tt > 0.0) & (tt < 0.12)) | ((tt > 0.22) & (tt < 0.3)) | (tt > 0.42)
+        o = np.sign(np.sin(2 * np.pi * 120 * tt)) * 0.3 + np.sin(2 * np.pi * 240 * tt) * 0.2
+        o = o * gate * np.minimum(1, (length - tt) / 0.1)
+        return o / (np.abs(o).max() + 1e-9) * 0.5
     return np.zeros(1)
 
 
 sfx = np.zeros(N)
 for s in spec.get("sfx", []):
-    c = sfx_clip(s["type"]); i = max(0, int((s["at"] - (0.22 if s["type"] == "whoosh" else 0)) * SR))
+    c = sfx_clip(s["type"], s.get("len", 1.0)); i = max(0, int((s["at"] - (0.22 if s["type"] == "whoosh" else 0)) * SR))
     sfx[i:i + len(c)] += c[:max(0, N - i)] * db(s.get("gain_db", 0))
 mix = voice + music + sfx * db(spec.get("sfx_gain_db", -10))
 mix /= max(1.0, np.abs(mix).max() / 0.95)
