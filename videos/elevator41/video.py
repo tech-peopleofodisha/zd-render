@@ -372,17 +372,26 @@ for ob, s_ in ((cars[3]["front"][2], -1), (cars[3]["front"][3], 1)):
     x0 = ob.location.x
     keys(ob, "location", [(0, x0), (c[23], x0), (c[23] + 0.6, x0 + s_ * 0.13)], idx=0)
 # panel inside car 30 (right front wall): buttons, intercom grille, red alarm button
-pan = box("panel", (0.04, 0.32, 0.9), Vector((0.80, -0.45, 1.25)), material("panelm", "#d9dcdf", 0.22, 1.0)); pan.parent = CR
+pan = box("panel", (0.04, 0.32, 0.9), Vector((0.80, -0.45, 1.25)), material("panelm", "#d9dcdf", 0.4, 1.0)); pan.parent = CR
 btn_m = material("btn", "#efe9dc", 0.3); btn_lit = material("btnlit", "#ffd27a", 0.3, emit="#ffb840", emit_strength=8)
-for r in range(6):
+ring_m = material("btnring", "#b8bcc0", 0.3, 1.0)
+for r in range(5):
     for q in range(2):
-        b = cyl("btn", 0.016, 0.008, Vector((0.775, -0.52 + q * 0.11, 1.55 - r * 0.075)), btn_lit if (r, q) == (0, 1) else btn_m, rot=(0, math.pi / 2, 0)); b.parent = CR
+        loc_ = Vector((0.7775, -0.52 + q * 0.11, 1.55 - r * 0.075))
+        for nm_, rad_, dep_, x_, mm_ in (("btnring", 0.021, 0.003, 0.0, ring_m), ("btn", 0.016, 0.004, -0.001, btn_lit if (r, q) == (0, 1) else btn_m)):
+            b = cyl(nm_, rad_, dep_, loc_ + Vector((x_, 0, 0)), mm_, rot=(0, math.pi / 2, 0)); b.parent = CR
+            for pg in b.data.polygons:
+                pg.use_smooth = False
 grille = []
 for r in range(4):
     for q in range(4):
-        g_ = cyl("grille", 0.007, 0.01, Vector((0.776, -0.5 + q * 0.03, 1.18 - r * 0.03)), material("grillem", "#1a1a1a", 0.6), verts=8, rot=(0, math.pi / 2, 0)); g_.parent = CR; grille.append(g_)
-glow_m = material("intglow", "#2b2b2b", 0.4, 0.6, emit="#ffb040", emit_strength=0.0)
+        g_ = cyl("grille", 0.0055, 0.002, Vector((0.7755, -0.5 + q * 0.03, 1.18 - r * 0.03)), material("grillem", "#0b0b0b", 0.6), verts=12, rot=(0, math.pi / 2, 0)); g_.parent = CR; grille.append(g_)
+        for pg in g_.data.polygons:
+            pg.use_smooth = False
+glow_m = material("intglow", "#8f9398", 0.35, 0.9, emit="#ffb040", emit_strength=0.0)
 igl = cyl("intercom_glow", 0.07, 0.006, Vector((0.779, -0.455, 1.135)), glow_m, rot=(0, math.pi / 2, 0)); igl.parent = CR
+for pg in igl.data.polygons:
+    pg.use_smooth = False
 em = glow_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 for t_, v in ((0, 0), (c[40] - 0.05, 0), (c[40], 6), (c[41] + 0.5, 6), (c[41] + 0.8, 0)):
     em.default_value = v; em.keyframe_insert("default_value", frame=fr(t_))
@@ -438,6 +447,9 @@ keys(nw["root"], "location", [(0, Vector((-0.1, 0.15, 0))), (c[21] + 0.2, Vector
 cmu.animate_cmu(nw, "82_16", start=fr(c[25]) - 6, frames=fr(c[27]) - fr(c[25]) + 8, trim=1.0, root_motion=False, blend=8)
 cmu.animate_cmu(nw, "82_05", start=fr(c[28]), frames=fr(c[34]) - fr(c[28]), trim=11.0, root_motion=False, blend=6)
 cmu.animate_cmu(nw, "80_28", start=fr(c[34]) - 8, frames=fr(30.5) - fr(c[34]) + 8, trim=1.6, root_motion=False, blend=4)
+# while the camera is on the cigarette butts, turn him so he lies with his head toward the intercom corner:
+# when the voice comes, he lifts his face toward it (and the camera has room in front of his face)
+keys(nw["root"], "rotation_euler", [(30.42, math.radians(-12)), (30.47, math.radians(-12 + 168))], idx=2)
 cmu.animate_cmu(nw, "113_08", start=fr(30.3), frames=fr(c[40]) - fr(30.3), trim=1.0, speed=1.6, root_motion=False, blend=6)
 cmu.animate_cmu(nw, "113_08", start=fr(c[40]) - 6, frames=fr(DUR) - fr(c[40]) + 6, trim=11.0, root_motion=False, blend=6)
 face_keys(nw, "AK_03_BrowInnerUp", [(1, 0.2), (fr(c[11]), 0.2), (fr(c[11]) + 8, 0.75), (fr(c[17]), 0.9), (fr(c[34]), 0.5), (fr(c[40]), 0.5), (fr(c[40]) + 8, 1.0)])
@@ -494,7 +506,7 @@ for i in (11, 12, 13, 16, 17, 20, 23, 25, 26, 32, 34, 35, 36, 37, 40, 41):
     F[i] = face_at(nw, (c[i] + c[i + 1]) / 2)
 PILE = _pile()
 if os.environ.get("E41_PROBE"):
-    for tt in (c[34], c[35], c[36], c[37]):
+    for tt in (c[40] + 0.4, c[41] + 0.3, c[41] + 0.65, c[41] + 1.0):
         sc.frame_set(fr(tt)); bpy.context.view_layer.update()
         P = {b: tuple(round(v, 2) for v in (nw["arm"].matrix_world @ nw["arm"].pose.bones[b].matrix).translation - C30)
              for b in ("Bip01 Head", "Bip01 Pelvis", "Bip01 L Foot", "Bip01 R Foot", "Bip01 R Hand")}
@@ -535,17 +547,17 @@ S = [
     dict(target=C30 + Vector((0, 0, 1.2)), dist=7.0, az=-6, el=2, lens=24, move="rise", dir=1, speed=0.25, fstop=8),
     dict(target=F[11][0], dist=0.9, az=F[11][1] - 35, el=4, lens=20, move="orbit", dir=1, whip=True, bounds=B30),
     dict(target=F[12][0], dist=0.6, az=F[12][1] - 12, el=0, lens=32, move="push", bounds=B30),
-    dict(target=F[13][0] + Vector((0, 0, -0.25)), dist=0.85, az=F[13][1] - 45, el=6, lens=20, move="orbit", dir=-1, bounds=B30),
+    dict(target=F[13][0] + Vector((0, 0, -0.1)), dist=0.85, az=F[13][1] - 45, el=6, lens=20, move="orbit", dir=-1, bounds=B30),
     dict(target=PANEL, dist=0.65, az=-125, el=8, lens=24, move="truck", dir=1, bounds=B30),
     dict(target=PANEL + Vector((0, 0.03, -0.12)), dist=0.32, az=-105, el=4, lens=35, move="push", bounds=B30),
     dict(target=F[16][0], dist=0.7, az=F[16][1] + 25, el=2, lens=30, move="orbit", dir=-1, bounds=B30),
     dict(target=F[17][0] + Vector((0, 0, -0.08)), dist=0.95, az=F[17][1] - 30, el=6, lens=22, move="orbit", dir=1, bounds=B30),
-    dict(target=ALARM, dist=0.22, az=-100, el=6, lens=40, move="push", fstop=4, bounds=B30),
+    dict(target=ALARM + Vector((0, 0, 0.05)), dist=0.38, az=-100, el=6, lens=35, move="push", fstop=8, bounds=B30),
     dict(target=BELL, dist=1.1, az=-30, el=25, lens=24, move="orbit", dir=1, whip=True),
     dict(target=F[20][0], dist=0.85, az=F[20][1] - 20, el=6, lens=20, move="orbit", dir=-1, whip=True, bounds=B30),
     dict(target=LB + Vector((DOORX[CAR30] - 0.5, 6.0, 1.5)), dist=7.5, az=-25, el=8, lens=24, move="orbit", dir=1, whip=True),
-    dict(target=DOORS + Vector((0, 0.15, 0.1)), dist=0.9, az=-75, el=4, lens=20, move="orbit", dir=1, whip=True, bounds=B30),
-    dict(target=F[23][0], dist=0.7, az=F[23][1] - 40, el=2, lens=22, move="push", bounds=B30),
+    dict(target=C30 + Vector((0, -0.42, 1.42)), dist=0.66, az=-100, el=4, lens=18, move="orbit", dir=1, whip=True, bounds=B30),
+    dict(target=C30 + Vector((0, -0.74, 1.25)), dist=0.31, az=0, el=2, lens=12, move="push", speed=0.12, fstop=8, whip=True),
     dict(target=Vector((CARX[3], -1.165, ZS + 1.56)), dist=0.36, az=180, el=0, lens=15, move="push", speed=0.15, fstop=8, whip=True),
     dict(target=F[25][0] + Vector((0, 0, 0.2)), dist=0.9, az=F[25][1] - 20, el=-35, lens=18, move="orbit", dir=1, bounds=B30, whip=True),
     dict(target=HATCH + Vector((0, 0, -0.55)), dist=1.0, az=30, el=-30, lens=18, move="orbit", dir=1, bounds=B30),
@@ -561,13 +573,13 @@ S = [
     dict(target=F[34][0], dist=0.9, az=F[34][1] - 30, el=2, lens=22, move="orbit", dir=1, whip=True, bounds=B30),
     dict(target=PILE + Vector((0, 0, 0.03)), dist=0.5, az=-8, el=30, lens=30, move="push", fstop=4, bounds=B30),
     dict(target=F[36][0], dist=1.2, az=F[36][1] - 40, el=40, lens=20, move="orbit", dir=1, bounds=B30),
-    dict(target=F[37][0] + Vector((0.15, 0.1, -0.1)), dist=1.4, az=20, el=68, lens=16, move="push", dir=1, speed=0.15, bounds=B30),
+    dict(target=C30 + Vector((0.12, -0.05, 0.15)), dist=1.4, az=20, el=68, lens=16, move="push", dir=1, speed=0.15, bounds=B30),
     # scene 7: lobby, Sunday afternoon
     dict(target=F["m38"][0], dist=3.0, az=F["m38"][1] - 30, el=4, lens=28, move="orbit", dir=1, whip=True, bounds=LBB),
     dict(target=F["m39"][0], dist=0.85, az=F["m39"][1] - 20, el=0, lens=40, move="push", bounds=LBB),
-    dict(target=F[40][0], dist=0.75, az=F[40][1] - 40, el=30, lens=22, move="orbit", dir=1, whip=True, bounds=B30),
+    dict(target=C30 + Vector((0.776, -0.455, 1.135)), dist=0.32, az=-90, el=5, lens=30, move="push", fstop=8, whip=True, bounds=B30),
     # scene 8: the voice, the doors
-    dict(target=F[41][0], dist=0.7, az=F[41][1] - 35, el=15, lens=24, move="push", bounds=B30),
+    dict(target=F[41][0], dist=0.55, az=F[41][1], el=10, lens=22, move="push", bounds=B30),
     dict(target=F["l42"][0], dist=3.2, az=F["l42"][1] - 15, el=4, lens=26, move="orbit", dir=1, whip=True, bounds=LBB),
     dict(target=LB + Vector((DOORX[CAR30], 7.2, 1.3)), dist=2.4, az=0, el=6, lens=26, move="push", fstop=4),
 ]
