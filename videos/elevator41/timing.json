@@ -1,5 +1,5 @@
 {
- "dur": 39.518,
+ "dur": 38.586,
  "sent": [
   0.0,
   3.284,
@@ -16,8 +16,8 @@
   27.453,
   29.385,
   32.82,
-  35.827,
-  37.129
+  34.894,
+  36.197
  ],
  "chunks": [
   {
@@ -211,33 +211,33 @@
    "s": 13
   },
   {
-   "text": "On Sunday afternoon,",
+   "text": "Then a voice",
    "t0": 32.82,
    "s": 14
   },
   {
-   "text": "a voice finally",
-   "t0": 33.992,
+   "text": "on the intercom",
+   "t0": 33.412,
    "s": 14
   },
   {
-   "text": "came through:",
-   "t0": 34.885,
+   "text": "woke him up:",
+   "t0": 34.142,
    "s": 14
   },
   {
    "text": "Is there someone in there?",
-   "t0": 35.827,
+   "t0": 34.894,
    "s": 15
   },
   {
    "text": "He never found out",
-   "t0": 37.129,
+   "t0": 36.197,
    "s": 16
   },
   {
    "text": "why it stopped.",
-   "t0": 37.959,
+   "t0": 37.027,
    "s": 16
   }
  ]

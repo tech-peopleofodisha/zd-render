@@ -19,7 +19,7 @@ S = [
  ["On the same tape,","men did maintenance","in other elevators."],
  ["No one seemed","to wonder about his."],
  ["He smoked","every cigarette he had,","and lay still","for hours."],
- ["On Sunday afternoon,","a voice finally","came through:"],
+ ["Then a voice","on the intercom","woke him up:"],
  ["Is there someone in there?"],
  ["He never found out","why it stopped."],
 ]

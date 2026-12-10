@@ -393,7 +393,7 @@ igl = cyl("intercom_glow", 0.07, 0.006, Vector((0.779, -0.455, 1.135)), glow_m, 
 for pg in igl.data.polygons:
     pg.use_smooth = False
 em = glow_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-for t_, v in ((0, 0), (c[40] - 0.05, 0), (c[40], 6), (c[41] + 0.5, 6), (c[41] + 0.8, 0)):
+for t_, v in ((0, 0), (c[39] - 0.05, 0), (c[39], 6), (c[41] + 0.5, 6), (c[41] + 0.8, 0)):
     em.default_value = v; em.keyframe_insert("default_value", frame=fr(t_))
 alarm = cyl("alarm_btn", 0.03, 0.03, Vector((0.765, -0.455, 1.0)), material("alarmm", "#d0201a", 0.3, emit="#ff2010", emit_strength=1.5), rot=(0, math.pi / 2, 0)); alarm.parent = CR
 keys(alarm, "location", [(0, 0.765), (c[18] + 0.25, 0.765), (c[18] + 0.45, 0.735)], idx=0)
@@ -457,7 +457,10 @@ face_keys(nw, "AK_01_BrowDownLeft", [(1, 0.0), (fr(c[22]), 0.0), (fr(c[22]) + 6,
 face_keys(nw, "AK_02_BrowDownRight", [(1, 0.0), (fr(c[22]), 0.0), (fr(c[22]) + 6, 0.7), (fr(c[27]), 0.7), (fr(c[27]) + 8, 0.0)])
 face_keys(nw, "AK_30_MouthFrownLeft", [(1, 0.3), (fr(c[34]), 0.3), (fr(c[34]) + 10, 0.6)]); face_keys(nw, "AK_31_MouthFrownRight", [(1, 0.3), (fr(c[34]), 0.3), (fr(c[34]) + 10, 0.6)])
 face_keys(nw, "AK_17_EyeLookUpLeft", [(1, 0), (fr(c[40]), 0), (fr(c[40]) + 6, 0.7)]); face_keys(nw, "AK_18_EyeLookUpRight", [(1, 0), (fr(c[40]), 0), (fr(c[40]) + 6, 0.7)])
-blinks(nw, [fr(t_) for t_ in (8.9, 10.9, 12.2, 13.6, 15.2, 16.8, 18.3, 19.9, 21.6, 23.5, 27.8, 29.6, 30.6, 35.2, 36.3)])
+blinks(nw, [fr(t_) for t_ in (8.9, 10.9, 12.2, 13.6, 15.2, 16.8, 18.3, 19.9, 21.6, 23.5, 27.8, 29.6, 30.6, c[41] + 0.4)])
+# eyes shut while he lies on the floor; the voice wakes him ("woke him up:")
+for k_ in ("AK_09_EyeBlinkLeft", "AK_10_EyeBlinkRight"):
+    face_keys(nw, k_, [(fr(31.4), 0), (fr(31.7), 1), (fr(c[40]) + 3, 1), (fr(c[40]) + 7, 0)])
 cig_car = cigarette(nw, "cig_car"); show([cig_car] + list(cig_car.children), [(c[34] - 0.3, 30.6)])
 butt_m = material("butt", "#e8e2d0", 0.7); filt_m = material("butt_filt", "#c8843a", 0.6); ash_m = material("butt_ash", "#2a2622", 0.9)
 butts = []
@@ -502,7 +505,7 @@ F = {}
 for nm, pp, tt, up in (("e1", nw_ext, c[1] + 0.6, -0.25), ("e2", nw_ext, c[2] + 0.5, 0.03), ("e5", nw_ext, c[5] + 0.35, -0.3), ("e7", nw_ext, c[7] + 0.35, 0.0),
                        ("l3", nw_lb, c[3] + 0.4, -0.2), ("l42", nw_lb, c[42] + 0.45, -0.15), ("m38", mt, c[38] + 0.5, -0.3), ("m39", mt, c[39] + 0.4, 0.02)):
     F[nm] = face_at(pp, tt, up)
-for i in (11, 12, 13, 16, 17, 20, 23, 25, 26, 32, 34, 35, 36, 37, 40, 41):
+for i in (11, 12, 13, 16, 17, 20, 23, 25, 26, 32, 34, 35, 36, 37, 38, 40, 41):
     F[i] = face_at(nw, (c[i] + c[i + 1]) / 2)
 PILE = _pile()
 if os.environ.get("E41_PROBE"):
@@ -575,10 +578,9 @@ S = [
     dict(target=F[36][0], dist=1.2, az=F[36][1] - 40, el=40, lens=20, move="orbit", dir=1, bounds=B30),
     dict(target=C30 + Vector((0.12, -0.05, 0.15)), dist=1.4, az=20, el=68, lens=16, move="push", dir=1, speed=0.15, bounds=B30),
     # scene 7: lobby, Sunday afternoon
-    dict(target=F["m38"][0], dist=3.0, az=F["m38"][1] - 30, el=4, lens=28, move="orbit", dir=1, whip=True, bounds=LBB),
-    dict(target=F["m39"][0], dist=0.85, az=F["m39"][1] - 20, el=0, lens=40, move="push", bounds=LBB),
+    dict(target=F[38][0], dist=0.6, az=F[38][1], el=62, lens=24, move="push", bounds=B30),
     dict(target=C30 + Vector((0.776, -0.455, 1.135)), dist=0.32, az=-90, el=5, lens=30, move="push", fstop=8, whip=True, bounds=B30),
-    # scene 8: the voice, the doors
+    dict(target=F[40][0], dist=0.6, az=F[40][1], el=40, lens=22, move="push", whip=True, bounds=B30),
     dict(target=F[41][0], dist=0.55, az=F[41][1], el=10, lens=22, move="push", bounds=B30),
     dict(target=F["l42"][0], dist=3.2, az=F["l42"][1] - 15, el=4, lens=26, move="orbit", dir=1, whip=True, bounds=LBB),
     dict(target=LB + Vector((DOORX[CAR30], 7.2, 1.3)), dist=2.4, az=0, el=6, lens=26, move="push", fstop=4),

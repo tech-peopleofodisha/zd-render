@@ -154,28 +154,28 @@
    "t0": 32.049
   },
   {
-   "text": "On Sunday afternoon,",
+   "text": "Then a voice",
    "t0": 32.82
   },
   {
-   "text": "a voice finally",
-   "t0": 33.992
+   "text": "on the intercom",
+   "t0": 33.412
   },
   {
-   "text": "came through:",
-   "t0": 34.885
+   "text": "woke him up:",
+   "t0": 34.142
   },
   {
    "text": "Is there someone in there?",
-   "t0": 35.827
+   "t0": 34.894
   },
   {
    "text": "He never found out",
-   "t0": 37.129
+   "t0": 36.197
   },
   {
    "text": "why it stopped.",
-   "t0": 37.959
+   "t0": 37.027
   }
  ],
  "sfx": [
@@ -236,13 +236,13 @@
   },
   {
    "type": "static",
-   "at": 34.78,
+   "at": 33.31,
    "len": 0.6,
    "gain_db": -6
   },
   {
    "type": "scrape",
-   "at": 37.18,
+   "at": 36.25,
    "len": 0.5,
    "gain_db": -8
   }
