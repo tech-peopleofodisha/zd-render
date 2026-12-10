@@ -133,12 +133,14 @@ for s in spec.get("sfx", []):
 mix = voice + music + sfx * db(spec.get("sfx_gain_db", -10))
 mix /= max(1.0, np.abs(mix).max() / 0.95)
 sf.write(f"{work}/mix_raw.wav", mix, SR)
-meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{work}/mix_raw.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{work}/mix_raw.wav", "-af", "loudnorm=I=-14:TP=-2:LRA=11:print_format=json",
                        "-f", "null", "-"], capture_output=True, text=True).stderr
 mj = json.loads(meas[meas.rindex("{"):meas.rindex("}") + 1])
-ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:"
+ln = (f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:"
       f"measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true")
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{work}/mix_raw.wav", "-af", ln, f"{work}/mix.wav"], check=True)
+# loudnorm resamples to 192 kHz; bring it back to 48 kHz and hold peaks under -2 dB so the AAC encode can't clip
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{work}/mix_raw.wav", "-af", ln + ",aresample=48000,alimiter=limit=0.79:level=false",
+                "-ar", "48000", f"{work}/mix.wav"], check=True)
 
 # captions: white bold, black edge, lower third
 _here = os.path.dirname(os.path.abspath(__file__))
